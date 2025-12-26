@@ -1,0 +1,117 @@
+C:/msys64/mingw64/bin/mingw32-make.exe --directory=ipelib all
+mingw32-make[1]: Entering directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipelib'
+mingw32-make[1]: Nothing to be done for 'all'.
+mingw32-make[1]: Leaving directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipelib'
+C:/msys64/mingw64/bin/mingw32-make.exe --directory=ipecairo all
+mingw32-make[1]: Entering directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipecairo'
+mingw32-make[1]: Nothing to be done for 'all'.
+mingw32-make[1]: Leaving directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipecairo'
+C:/msys64/mingw64/bin/mingw32-make.exe --directory=ipelua all
+mingw32-make[1]: Entering directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipelua'
+mingw32-make[1]: Nothing to be done for 'all'.
+mingw32-make[1]: Leaving directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipelua'
+C:/msys64/mingw64/bin/mingw32-make.exe --directory=ipecanvas all
+mingw32-make[1]: Entering directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipecanvas'
+Compiling ipecanvas_win.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2  -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include -I../ipecairo -IC:/msys64/mingw64/include/cairo   -c -o ../../mingw64/obj/ipecanvas/ipecanvas_win.o ipecanvas_win.cpp
+Compiling ipeselector_win.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2  -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include -I../ipecairo -IC:/msys64/mingw64/include/cairo   -c -o ../../mingw64/obj/ipecanvas/ipeselector_win.o ipeselector_win.cpp
+Compiling ipepdfview_win.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2  -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include -I../ipecairo -IC:/msys64/mingw64/include/cairo   -c -o ../../mingw64/obj/ipecanvas/ipepdfview_win.o ipepdfview_win.cpp
+mkdir -p ../../mingw64/bin
+g++  -shared   -o ../../mingw64/bin/ipecanvas.dll ../../mingw64/obj/ipecanvas/ipetool.o ../../mingw64/obj/ipecanvas/ipecanvas.o ../../mingw64/obj/ipecanvas/ipepdfview.o ../../mingw64/obj/ipecanvas/ipecanvas_win.o ../../mingw64/obj/ipecanvas/ipeselector_win.o ../../mingw64/obj/ipecanvas/ipepdfview_win.o -L../../mingw64/bin -lipecairo -lipe -LC:/msys64/mingw64/lib -lcairo -lcomctl32 -lcomdlg32 -lgdi32 -lgdiplus
+mingw32-make[1]: Leaving directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipecanvas'
+C:/msys64/mingw64/bin/mingw32-make.exe --directory=ipeui all
+mingw32-make[1]: Entering directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipeui'
+mkdir -p ../../mingw64/obj/ipeui; echo "" > ../../mingw64/obj/ipeui/depend.mak; for f in ipeui_common.cpp ipeui_win.cpp; do g++ -std=c++17 -MM -MT ../../mingw64/obj/ipeui/${f%%.cpp}.o -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE $f >> ../../mingw64/obj/ipeui/depend.mak; done
+Compiling ipeui_common.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2  -IC:/msys64/mingw64/include   -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE  -c -o ../../mingw64/obj/ipeui/ipeui_common.o ipeui_common.cpp
+Compiling ipeui_win.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2  -IC:/msys64/mingw64/include   -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE  -c -o ../../mingw64/obj/ipeui/ipeui_win.o ipeui_win.cpp
+mkdir -p ../../mingw64/bin
+g++  -shared   -o ../../mingw64/bin/ipeui.dll ../../mingw64/obj/ipeui/ipeui_common.o ../../mingw64/obj/ipeui/ipeui_win.o -lcomctl32 -lcomdlg32 -lgdi32 -lgdiplus C:/msys64/mingw64/bin/lua54.dll 
+mingw32-make[1]: Leaving directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipeui'
+C:/msys64/mingw64/bin/mingw32-make.exe --directory=ipetoipe all
+mingw32-make[1]: Entering directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipetoipe'
+mkdir -p ../../mingw64/obj/ipetoipe; echo "" > ../../mingw64/obj/ipetoipe/depend.mak; for f in ipetoipe.cpp ; do g++ -std=c++17 -MM -MT ../../mingw64/obj/ipetoipe/${f%%.cpp}.o -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include $f >> ../../mingw64/obj/ipetoipe/depend.mak; done
+Compiling ipetoipe.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2 -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include  -c -o ../../mingw64/obj/ipetoipe/ipetoipe.o ipetoipe.cpp
+mkdir -p ../../mingw64/bin
+g++  -o ../../mingw64/bin/ipetoipe.exe ../../mingw64/obj/ipetoipe/ipetoipe.o -L../../mingw64/bin -lipe
+mingw32-make[1]: Leaving directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipetoipe'
+C:/msys64/mingw64/bin/mingw32-make.exe --directory=iperender all
+mingw32-make[1]: Entering directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/iperender'
+mkdir -p ../../mingw64/obj/iperender; echo "" > ../../mingw64/obj/iperender/depend.mak; for f in iperender.cpp ; do g++ -std=c++17 -MM -MT ../../mingw64/obj/iperender/${f%%.cpp}.o -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include -IC:/msys64/mingw64/include/cairo -I../ipecairo $f >> ../../mingw64/obj/iperender/depend.mak; done
+Compiling iperender.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2 -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include -IC:/msys64/mingw64/include/cairo -I../ipecairo  -c -o ../../mingw64/obj/iperender/iperender.o iperender.cpp
+mkdir -p ../../mingw64/bin
+g++  -o ../../mingw64/bin/iperender.exe ../../mingw64/obj/iperender/iperender.o -L../../mingw64/bin -lipecairo -lipe -LC:/msys64/mingw64/lib -lcairo
+mingw32-make[1]: Leaving directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/iperender'
+C:/msys64/mingw64/bin/mingw32-make.exe --directory=ipescript all
+mingw32-make[1]: Entering directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipescript'
+mkdir -p ../../mingw64/obj/ipescript; echo "" > ../../mingw64/obj/ipescript/depend.mak; for f in ipescript.cpp ; do g++ -std=c++17 -MM -MT ../../mingw64/obj/ipescript/${f%%.cpp}.o -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include -I../ipelua -IC:/msys64/mingw64/include $f >> ../../mingw64/obj/ipescript/depend.mak; done
+Compiling ipescript.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2 -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include -I../ipelua -IC:/msys64/mingw64/include  -c -o ../../mingw64/obj/ipescript/ipescript.o ipescript.cpp
+mkdir -p ../../mingw64/bin
+g++  -o ../../mingw64/bin/ipescript.exe ../../mingw64/obj/ipescript/ipescript.o -L../../mingw64/bin -lipelua -lipe C:/msys64/mingw64/bin/lua54.dll 
+mingw32-make[1]: Leaving directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipescript'
+C:/msys64/mingw64/bin/mingw32-make.exe --directory=ipe6upgrade all
+mingw32-make[1]: Entering directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipe6upgrade'
+mkdir -p ../../mingw64/obj/ipe6upgrade; echo "" > ../../mingw64/obj/ipe6upgrade/depend.mak; for f in ipe6upgrade.cpp ; do g++ -std=c++17 -MM -MT ../../mingw64/obj/ipe6upgrade/${f%%.cpp}.o -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include $f >> ../../mingw64/obj/ipe6upgrade/depend.mak; done
+Compiling ipe6upgrade.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2 -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include  -c -o ../../mingw64/obj/ipe6upgrade/ipe6upgrade.o ipe6upgrade.cpp
+mkdir -p ../../mingw64/bin
+g++  -o ../../mingw64/bin/ipe6upgrade.exe ../../mingw64/obj/ipe6upgrade/ipe6upgrade.o -L../../mingw64/bin -lipe
+mingw32-make[1]: Leaving directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipe6upgrade'
+C:/msys64/mingw64/bin/mingw32-make.exe --directory=ipeextract all
+mingw32-make[1]: Entering directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipeextract'
+mkdir -p ../../mingw64/obj/ipeextract; echo "" > ../../mingw64/obj/ipeextract/depend.mak; for f in ipeextract.cpp ; do g++ -std=c++17 -MM -MT ../../mingw64/obj/ipeextract/${f%%.cpp}.o -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include $f >> ../../mingw64/obj/ipeextract/depend.mak; done
+Compiling ipeextract.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2 -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include  -c -o ../../mingw64/obj/ipeextract/ipeextract.o ipeextract.cpp
+mkdir -p ../../mingw64/bin
+g++  -o ../../mingw64/bin/ipeextract.exe ../../mingw64/obj/ipeextract/ipeextract.o -L../../mingw64/bin -lipe
+mingw32-make[1]: Leaving directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipeextract'
+C:/msys64/mingw64/bin/mingw32-make.exe --directory=ipelets/lua all
+mingw32-make[1]: Entering directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipelets/lua'
+mingw32-make[1]: Nothing to be done for 'all'.
+mingw32-make[1]: Leaving directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipelets/lua'
+C:/msys64/mingw64/bin/mingw32-make.exe --directory=ipe all
+mingw32-make[1]: Entering directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipe'
+mkdir -p ../../mingw64/obj/ipe; echo "" > ../../mingw64/obj/ipe/depend.mak; for f in tools.cpp appui.cpp uilua.cpp  main_win.cpp appui_win.cpp pathview_win.cpp pagesorter_win.cpp; do g++ -std=c++17 -MM -MT ../../mingw64/obj/ipe/${f%%.cpp}.o -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include -I../ipecanvas -I../ipecairo -I../ipelua -I../ipeui -I../spiro -IC:/msys64/mingw64/include  -IC:/msys64/mingw64/include/cairo -IC:/msys64/mingw64/include $f >> ../../mingw64/obj/ipe/depend.mak; done
+Compiling tools.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2 -mwindows -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include -I../ipecanvas -I../ipecairo -I../ipelua -I../ipeui -I../spiro -IC:/msys64/mingw64/include  -IC:/msys64/mingw64/include/cairo -IC:/msys64/mingw64/include  -c -o ../../mingw64/obj/ipe/tools.o tools.cpp
+Compiling appui.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2 -mwindows -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include -I../ipecanvas -I../ipecairo -I../ipelua -I../ipeui -I../spiro -IC:/msys64/mingw64/include  -IC:/msys64/mingw64/include/cairo -IC:/msys64/mingw64/include  -c -o ../../mingw64/obj/ipe/appui.o appui.cpp
+Compiling uilua.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2 -mwindows -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include -I../ipecanvas -I../ipecairo -I../ipelua -I../ipeui -I../spiro -IC:/msys64/mingw64/include  -IC:/msys64/mingw64/include/cairo -IC:/msys64/mingw64/include  -c -o ../../mingw64/obj/ipe/uilua.o uilua.cpp
+Compiling main_win.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2 -mwindows -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include -I../ipecanvas -I../ipecairo -I../ipelua -I../ipeui -I../spiro -IC:/msys64/mingw64/include  -IC:/msys64/mingw64/include/cairo -IC:/msys64/mingw64/include  -c -o ../../mingw64/obj/ipe/main_win.o main_win.cpp
+Compiling appui_win.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2 -mwindows -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include -I../ipecanvas -I../ipecairo -I../ipelua -I../ipeui -I../spiro -IC:/msys64/mingw64/include  -IC:/msys64/mingw64/include/cairo -IC:/msys64/mingw64/include  -c -o ../../mingw64/obj/ipe/appui_win.o appui_win.cpp
+Compiling pathview_win.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2 -mwindows -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include -I../ipecanvas -I../ipecairo -I../ipelua -I../ipeui -I../spiro -IC:/msys64/mingw64/include  -IC:/msys64/mingw64/include/cairo -IC:/msys64/mingw64/include  -c -o ../../mingw64/obj/ipe/pathview_win.o pathview_win.cpp
+Compiling pagesorter_win.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2 -mwindows -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include -I../ipecanvas -I../ipecairo -I../ipelua -I../ipeui -I../spiro -IC:/msys64/mingw64/include  -IC:/msys64/mingw64/include/cairo -IC:/msys64/mingw64/include  -c -o ../../mingw64/obj/ipe/pagesorter_win.o pagesorter_win.cpp
+windres.exe -i ipe.rc -o ../../mingw64/obj/ipe/res.o --include-dir=.
+mkdir -p ../../mingw64/bin
+g++ -mwindows -o ../../mingw64/bin/kimoyubi_ipe.exe ../../mingw64/obj/ipe/tools.o ../../mingw64/obj/ipe/appui.o ../../mingw64/obj/ipe/uilua.o ../../mingw64/obj/ipe/main_win.o ../../mingw64/obj/ipe/appui_win.o ../../mingw64/obj/ipe/pathview_win.o ../../mingw64/obj/ipe/pagesorter_win.o ../../mingw64/obj/ipe/res.o -L../../mingw64/bin -lipecanvas -lipecairo -lipelua -lipe -lipeui C:/msys64/mingw64/bin/lua54.dll -lcomctl32 -lcomdlg32 -lgdi32 -lgdiplus -LC:/msys64/mingw64/lib -lcairo -LC:/msys64/mingw64/lib -lz 
+mingw32-make[1]: Leaving directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipe'
+C:/msys64/mingw64/bin/mingw32-make.exe --directory=ipepresenter all
+mingw32-make[1]: Entering directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipepresenter'
+mkdir -p ../../mingw64/obj/ipepresenter; echo "" > ../../mingw64/obj/ipepresenter/depend.mak; for f in ipepresenter.cpp ipepresenter_win.cpp; do g++ -std=c++17 -MM -MT ../../mingw64/obj/ipepresenter/${f%%.cpp}.o -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include -I../ipecanvas -I../ipecairo  -IC:/msys64/mingw64/include/cairo -IC:/msys64/mingw64/include $f >> ../../mingw64/obj/ipepresenter/depend.mak; done
+Compiling ipepresenter.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2 -mwindows -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include -I../ipecanvas -I../ipecairo  -IC:/msys64/mingw64/include/cairo -IC:/msys64/mingw64/include  -c -o ../../mingw64/obj/ipepresenter/ipepresenter.o ipepresenter.cpp
+Compiling ipepresenter_win.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2 -mwindows -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include -I../ipecanvas -I../ipecairo  -IC:/msys64/mingw64/include/cairo -IC:/msys64/mingw64/include  -c -o ../../mingw64/obj/ipepresenter/ipepresenter_win.o ipepresenter_win.cpp
+windres.exe -i ipepresenter.rc -o ../../mingw64/obj/ipepresenter/res.o --include-dir=.
+mkdir -p ../../mingw64/bin
+g++ -mwindows -o ../../mingw64/bin/ipepresenter.exe ../../mingw64/obj/ipepresenter/ipepresenter.o ../../mingw64/obj/ipepresenter/ipepresenter_win.o ../../mingw64/obj/ipepresenter/res.o -L../../mingw64/bin -lipecanvas -lipecairo -lipe -lcomctl32 -lcomdlg32 -lgdi32 -lgdiplus -LC:/msys64/mingw64/lib -lcairo -LC:/msys64/mingw64/lib -lz
+mingw32-make[1]: Leaving directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipepresenter'
+C:/msys64/mingw64/bin/mingw32-make.exe --directory=ipecurl all
+mingw32-make[1]: Entering directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipecurl'
+mkdir -p ../../mingw64/obj/ipecurl; echo "" > ../../mingw64/obj/ipecurl/depend.mak; for f in  ipecurl_win.cpp; do g++ -std=c++17 -MM -MT ../../mingw64/obj/ipecurl/${f%%.cpp}.o -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include  $f >> ../../mingw64/obj/ipecurl/depend.mak; done
+Compiling ipecurl_win.cpp...
+g++ -Wall -std=c++23 -g -O2 -g -O2 -DIPEUI_WIN32 -DWIN32 -DUNICODE -D_UNICODE -DIPEBUNDLE -I../include   -c -o ../../mingw64/obj/ipecurl/ipecurl_win.o ipecurl_win.cpp
+mkdir -p ../../mingw64/bin
+g++  -o ../../mingw64/bin/ipecurl.exe ../../mingw64/obj/ipecurl/ipecurl_win.o -L../../mingw64/bin -lipe -lwinhttp
+mingw32-make[1]: Leaving directory 'C:/Users/uname/Documents/13_odon_soft/ipe/src/ipecurl'
